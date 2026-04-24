@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ROOT ACCESS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===================== -->
+<!-- 🚀 LANDING INICIAL -->
+<!-- ===================== -->
+<div id="landingSection" class="landing">
+
+    <!-- BOTÓN REGISTRO -->
+    <button class="btn-landing" onclick="irLogin()">
+        Registrate
+    </button>
+
+    <div class="landing-content">
+
+        <h1 class="landing-title">ROOT ACCESS</h1>
+
+        <p class="landing-text">
+            En <strong>Root Access</strong> ofrecemos una experiencia única donde la tecnología,
+            el ambiente nocturno y la exclusividad se combinan para crear el mejor bar de la ciudad.
+            <br><br>
+            Contamos con una amplia variedad de <strong>bebidas premium</strong>, desde cócteles clásicos
+            como el Mojito y Martini, hasta creaciones de autor diseñadas para sorprender tu paladar.
+            <br><br>
+            Nuestro menú incluye <strong>snacks gourmet</strong> como alitas, nachos, hamburguesas y más.
+            <br><br>
+            Disfruta de un <strong>ambiente moderno y vibrante</strong> con música en vivo.
+            <br><br>
+            🔥 Vive la experiencia Root Access.
+        </p>
+
+        <!-- VIDEOS -->
+        <div class="landing-videos">
+            <video src="video/bar1.mp4" autoplay muted loop></video>
+            <video src="video/bar2.mp4" autoplay muted loop></video>
+            <video src="video/bar3.mp4" autoplay muted loop></video>
+        </div>
+
+    </div>
+</div>
+
+<!-- LOGIN -->
+    <div id="loginSection" class="hidden">
+    
+    <!-- VIDEO -->
+    <video autoplay muted loop id="loginVideo">
+        <source src="video/bar.mp4" type="video/mp4">
+    </video>
+
+    <button class="btn-volver" onclick="volverInicio()">
+         ⬅ Volver
+    </button>
+
+     <div class="card">
+        <h2>Regístrate para accesar</h2>
+
+        <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input id="user" type="text" placeholder="Nombre completo">
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-envelope"></i>
+            <input id="email" type="email" placeholder="Correo electrónico">
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-phone"></i>
+            <input id="cellPhone" type="tel" placeholder="Teléfono">
+        </div>
+
+        <button onclick="login()">Entrar</button>
+    </div>
+
+</div>
+
+<!-- APP -->
+<div id="appSection" style="display:none;">
+
+    <div class="user-bar">
+        <span id="welcomeUser"></span>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="view" style="display:none;">
+
+        <h2>Bienvenido a Root Access</h2>
+
+        <div class="main-buttons">
+
+            <button onclick="openMenu()">🍸 Menú</button>
+
+            <!-- 🔥 BOTÓN ORIGINAL ARREGLADO -->
+            <button onclick="show('reservar')">📅 Reservar mesa</button>
+
+            <button onclick="show('eventos')">🎉 Próximos eventos</button>
+
+            <button onclick="logout()">🚪 Salir</button>
+
+        </div>
+
+                 
+    </div>
+
+    <!-- ================= EVENTOS ================= -->
+    <div id="eventos" class="view" style="display:none;">
+
+        <button class="back-btn" onclick="goHome()">⬅ Volver</button>
+
+        <h2>🎉 Eventos del mes</h2>
+
+        <div class="eventos-container" id="listaEventos"></div>
+
+    </div>
+    
+    <!-- 🍽️ RESERVAR (PRO) -->
+<div id="reservar" class="view" style="display:none;">
+
+    <button class="back-btn" onclick="goHome()">⬅ Volver</button>
+
+    <div class="reserva-container">
+
+        <h2>🍽️ Reservar Mesa</h2>
+
+        <div class="input-group">
+            <label>Nombre</label>
+            <input type="text" id="resName">
+        </div>
+
+        <div class="input-group">
+            <label>Fecha</label>
+            <input type="date" id="resDate">
+        </div>
+
+        <div class="input-group">
+            <label>Hora</label>
+            <select id="resTime"></select>
+        </div>
+
+        <div class="input-group">
+            <label>Personas</label>
+            <input type="number" id="resPeople">
+        </div>
+
+        <div class="input-group">
+            <label>Zona</label>
+            <select id="resZona">
+                <option value="Interior">Interior</option>
+                <option value="Terraza">Terraza</option>
+            </select>
+        </div>
+
+        <h3>Selecciona tu mesa</h3>
+
+        <!-- 🔥 SOLO ESTE CONTENEDOR -->
+        <div class="mesas" id="mesasContainer"></div>
+
+         
+        </div>
+
+        <button class="btn-reservar" onclick="guardarReserva()">
+            Confirmar Reserva
+        </button>
+
+    </div>
+
+ <!-- MODAL RESERVA -->
+<div id="modalReserva" class="modal">
+    <div class="modal-content">
+        <h2>✅ Reserva Confirmada</h2>
+        <p id="resumenReserva"></p>
+        <button onclick="cerrarModal()">Cerrar</button>
+    </div>
+</div>
+
+<!-- MODAL DECISIÓN -->
+<div id="modalDecision" class="modal">
+    <div class="modal-content">
+        <h2>🍽️ ¿Qué deseas hacer?</h2>
+        <p>Tu mesa ha sido reservada correctamente</p>
+
+        <button onclick="irAOrdenar()">🍔 Ordenar ahora</button>
+        <button onclick="esperarLlegada()">🕒 Pedir en el lugar</button>
+    </div>
+</div>
+
+<!-- 🔥 MODAL EVENTO (FUERA, SEPARADO) -->
+<div id="modalEvento" class="modal">
+    <div class="modal-content">
+        <h2>🎉 Evento seleccionado</h2>
+        <p id="eventoInfo"></p>
+
+        <button onclick="confirmarReservaEvento()">🍽️ Reservar ahora</button>
+        <button onclick="cerrarModalEvento()">Cancelar</button>
+    </div>
+</div>
+
+<!-- ================= MENU PRINCIPAL ================= -->
+<div id="menu" class="view" style="display:none;">
+
+    <button class="back-btn" onclick="goHome()">⬅ Volver</button>
+
+    <h2>🍽️ Menú</h2>
+
+    <div class="main-buttons">
+        <button class="menu-card" onclick="show('bebidas')">
+    <img src="img/bebidas.jpg">
+    <span>🍸 Bebidas</span>
+</button>
+
+<button class="menu-card" onclick="show('sinAlcohol')">
+    <img src="img/sin-alcohol.jpg">
+    <span>🥤 Sin alcohol</span>
+</button>
+
+<button class="menu-card" onclick="show('snacks')">
+    <img src="img/snacks.jpg">
+    <span>🍟 Snacks</span>
+</button>
+    </div>
+
+</div>
+
+<!-- ================= BEBIDAS ================= -->
+<div id="bebidas" class="view" style="display:none;">
+
+    <button class="back-btn" onclick="show('menu')">⬅ Volver</button>
+    <h2>🍸 Bebidas</h2>
+
+    <div class="products">
+
+        <!-- FILA 1 -->
+        <div class="product">
+            <img src="img/drink1.jpg">
+            <h3>Margarita</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Margarita',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink2.jpg">
+            <h3>Laguna Azul</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Laguna Azul',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink3.jpg">
+            <h3>Mojito</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Mojito',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink4.jpg">
+            <h3>Martini</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Martini',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink5.jpg">
+            <h3>Daiquiri</h3>
+            <p>$80</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Daiquiri',80,this)">Agregar</button>
+        </div>
+    
+        <!-- FILA 2 -->
+        <div class="product">
+            <img src="img/drink6.jpg">
+            <h3>Manhattan</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Manhattan',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink7.jpg">
+            <h3>Whisky Sour</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Whisky Sour',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink8.jpg">
+            <h3>Gin Tonic</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Gin Tonic',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink9.jpg">
+            <h3>Moscow Mule</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Moscow Mule',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink10.jpg">
+            <h3>Mai Tai</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Mai Tai',100,this)">Agregar</button>
+        </div>
+
+        <!-- FILA 3 -->
+        <div class="product">
+            <img src="img/drink11.jpg">
+            <h3>Caipirinha</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Caipirinha',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink12.jpg">
+            <h3>Cosmopolitan</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Cosmopolitan',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink13.jpg">
+            <h3>Piña Colada</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Piña Colada',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink14.jpg">
+            <h3>Long Island Ice Tea</h3>
+            <p>$100</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Long Island Ice Tea',100,this)">Agregar</button>
+        </div>
+
+        <div class="product">
+            <img src="img/drink15.jpg">
+            <h3>Cerveza</h3>
+            <p>$80</p>
+            <input type="number" value="1" class="cantidad">
+            <button onclick="agregarAlCarrito('Cerveza',80,this)">Agregar</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= SIN ALCOHOL ================= -->
+<div id="sinAlcohol" class="view" style="display:none;">
+
+    <button class="back-btn" onclick="show('menu')">⬅ Volver</button>
+    <h2>🥤 Sin alcohol</h2>
+
+    <div class="products">
+
+        <div class="product"><img src="img/drink23.jpg"><h3>Refresco de Cola</h3><p>$40</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Refresco de Cola',40,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink22.jpg"><h3>Refresco de Naranja</h3><p>$40</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Refresco de Naranja',40,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink21.jpg"><h3>Refresco de Manzana</h3><p>$40</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Refresco de Manzana',40,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink19.jpg"><h3>Naranjada Mineral</h3><p>$60</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Naranjada Mineral',60,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink18.jpg"><h3>Limonada Mineral</h3><p>$60</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Limonada Mineral',60,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink26.jpg"><h3>Agua Mineral</h3><p>$40</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Agua Mineral',40,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink17.jpg"><h3>Sangría Preparada</h3><p>$65</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Sangría Preparada',65,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink18.jpg"><h3>Agua de Limón</h3><p>$60</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Limonada Mineral',60,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink25.jpg"><h3>Agua de Jamaica</h3><p>$60</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Naranjada Mineral',60,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/drink24.jpg"><h3>Agua de Horchata</h3><p>$60</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Agua Fresca',60,this)">Agregar</button></div>
+
+    </div>
+</div>
+
+<!-- ================= SNACKS ================= -->
+<div id="snacks" class="view" style="display:none;">
+
+    <button class="back-btn" onclick="show('menu')">⬅ Volver</button>
+    <h2>🍟 Snacks</h2>
+
+    <div class="products">
+
+        <div class="product"><img src="img/snack6.jpg"><h3>Alitas Teriyaki 12 pz.</h3><p>$180</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Alitas Teriyaki 12 pz.',180,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack7.jpg"><h3>Alitas BBQ 12 pz.</h3><p>$180</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Alitas BBQ 12 pz.',180,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack2.jpg"><h3>Alitas Hot BBQ 12 pz.</h3><p>$180</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Alitas Hot BBQ 12 pz.',180,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack8.jpg"><h3>Alitas Green 12 pz.</h3><p>$180</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Alitas Green 12 pz.',180,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack9.jpg"><h3>Alitas Hot Hell 12 pz.</h3><p>$180</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Hot Hell 12 pz.',180,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack1.jpg"><h3>Nachos</h3><p>$100</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Nachos',100,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack10.jpg"><h3>Nachos C/Chili</h3><p>$100</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Nachos C/Chili',100,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack3.jpg"><h3>Chesse Burguer</h3><p>$150</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Chesse Burguer',150,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack4.jpg"><h3>Papas Fritas</h3><p>$80</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Papas Fritas',80,this)">Agregar</button></div>
+
+        <div class="product"><img src="img/snack5.jpg"><h3>Hot Dog</h3><p>$50</p><input type="number" value="1" class="cantidad"><button onclick="agregarAlCarrito('Hot Dog',50,this)">Agregar</button></div>
+
+    </div>
+</div>
+
+<!-- ================= CARRITO ================= -->
+<div id="carrito" class="carrito-box">
+    <h2>🛒 Carrito</h2>
+    <ul id="listaCarrito"></ul>
+    <h3>Total: $<span id="totalCarrito">0</span></h3>
+
+    <input id="discount" type="text" placeholder="Código">
+    <button onclick="applyDiscount()">Aplicar</button>
+</div>
+
+<!-- ================= PAGOS ================= -->
+<div class="payment-section">
+    <h3>💳 Método de pago</h3>
+    
+    <div>
+
+    <button class="pay-btn pagarahora" onclick="abrirBanco()">💳 Pagar ahora</button>
+
+    <button class="pay-btn mercado" onclick="pagarMercado()">📱 Mercado Pago</button>
+
+    <button class="pay-btn efectivo" onclick="pagoEfectivo()">💵 Pagar en el bar</button>
+
+</div>
+
+<!-- ===================== -->
+<!-- 🏦 APP BANCARIA -->
+<!-- ===================== -->
+<div id="appBanco" class="banco-overlay">
+
+    <div class="banco-app">
+
+        <h2>🏦 BBVA México</h2>
+
+        <!-- FORMULARIO TARJETA -->
+        <div class="tarjeta-form">
+
+            <p>💳 Ingresa los datos de tu tarjeta</p>
+
+            <input type="text" id="titular" placeholder="Nombre del titular">
+
+            <input type="text" id="numeroTarjeta" placeholder="Número de tarjeta (16 dígitos)" maxlength="19">
+
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <input type="text" id="fecha" placeholder="MM/AA" maxlength="5">
+                <input type="text" id="cvv" placeholder="CVV" maxlength="3">
+            
+            </div>
+
+            <p id="tipoTarjeta">💳 Tipo de tarjeta: Desconocida</p>
+        </div>
+
+        <!-- DETALLE -->
+        <div class="detalle">
+            <p>Comercio: Root Access</p>
+            <p>Total a pagar:</p>
+            <h1 id="totalPago">$0 MXN</h1>
+        </div>
+
+        <!-- BOTÓN -->
+        <button onclick="procesarPago()" class="btn-confirmar">
+            Confirmar pago
+        </button>
+
+        <button onclick="cancelarPago()" style="background:red;color:white;padding:10px;border:none;margin-top:10px;">
+            ❌ Cancelar pago
+        </button>
+
+        <!-- LOADER -->
+        <div id="loaderBanco" class="loader" style="display:none;">
+            Procesando pago...
+        </div>
+
+        <!-- RESULTADO -->
+        <div id="resultadoPago" class="resultado"></div>
+
+    </div>
+
+</div>
+
+<div id="modalBarPago" class="modal-bar">
+
+    <div class="bar-container">
+
+        <h2>🍸 Pago en el bar</h2>
+
+        <p class="subtext">📌 Muestra este código en caja para pagar</p>
+
+        <svg id="barcodeCanvas"></svg>
+
+        <p class="codigo-texto" id="barcodeText"></p>
+
+        <div class="total-bar">
+            <span>Total a pagar</span>
+            <h3 id="barcodeTotal"></h3>
+        </div>
+
+        <button class="btn-cerrar" onclick="cerrarBarPago()">
+            ❌ Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- 🧾 TICKET FINAL -->
+<!-- ===================== -->
+<div id="ticketModal" class="ticket-overlay">
+
+    <div class="ticket">
+
+        <h2 class="ticket-title">🍸 ROOT ACCESS</h2>
+
+        <p id="ticketCliente" class="ticket-cliente"></p>
+
+        <hr>
+
+        <div id="ticketDetalle" class="ticket-items"></div>
+
+        <hr>
+
+        <h3 id="ticketTotal" class="ticket-total"></h3>
+
+        <canvas id="qrCanvas"></canvas>
+
+        <p class="ticket-footer">Gracias por su preferencia</p>
+
+        <button onclick="cerrarTicket()" class="btn-confirmar">
+            Finalizar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- QR LIB -->
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+
+</html>

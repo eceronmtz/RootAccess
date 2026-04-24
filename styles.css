@@ -1,0 +1,1364 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins';
+    color: rgba(255, 242, 54, 0.958);
+    text-align: center;
+
+    margin: 0;
+    height: 100vh;
+
+    background-size: cover;        /* 🔥 ajusta sin deformar */
+    background-position: center;   /* 🔥 centra la imagen */
+    background-repeat: no-repeat;  
+    background-attachment: fixed; /* 🔥 efecto premium */
+
+    transition: background-image 1s ease-in-out;
+}
+
+/* INTRO */
+.intro {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.intro-content {
+    max-width: 900px;
+    padding: 20px;
+}
+
+.intro-title {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.intro-text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* VIDEOS */
+.videos-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.videos-container video {
+    width: 250px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* LANDING */
+.landing{
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.landing-content{
+    max-width: 900px;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+}
+
+.landing-title{
+    font-size: 60px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: gold;
+}
+
+.landing-text{
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* VIDEOS */
+.landing-videos{
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.landing-videos video{
+    width: 30%;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+/* BOTÓN */
+.btn-landing{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: gold;
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-landing:hover{
+    background: orange;
+}
+
+/* BOTÓN */
+.btn-register {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #ff3c3c;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* HERO */
+#hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BOTÓN REGISTRO */
+.top-bar {
+    position: fixed;
+    top: 40px;
+    right: 20px;
+    z-index: 999;
+}
+
+.register-btn {
+    background: rgba(0,0,0,0.6);
+    border: 2px solid gold;
+    color: gold;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
+.register-btn:hover {
+    background: gold;
+    color: black;
+    box-shadow: 0 0 15px gold;
+}
+
+
+/* TÍTULO */
+.hero-title {
+    font-size: 80px;
+    font-weight: bold;
+    color: gold;
+    position: relative;
+    letter-spacing: 3px;
+}
+
+.hero-title::before,
+.hero-title::after {
+    content: "ROOT ACCESS";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-title::before {
+    color: red;
+    animation: glitch 1s infinite;
+}
+
+.hero-title::after {
+    color: cyan;
+    animation: glitch 1.2s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+/* BOTONES HERO */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons button {
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: none;
+    background: gold;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero-buttons button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px gold;
+}
+
+/* PRODUCTOS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.price {
+    color: gold;
+    font-weight: bold;
+}
+
+/* EFECTO LUZ */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,208,0,0.1), transparent);
+    pointer-events: none;
+}
+
+
+/* TICKET */
+#ticket {
+    margin: 20px auto;
+    width: 250px;
+    background: rgba(0,0,0,0.6);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid gold;
+}
+.main-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.main-buttons button {
+    padding: 20px 30px;
+    font-size: 18px;
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(45deg, gold, orange);
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+/* EFECTO DINÁMICO */
+.main-buttons button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px gold;
+}
+
+.back-btn {
+    position: fixed;
+    top: 70px; /* 🔥 BAJAMOS PARA NO CHOCAR */
+    left: 20px;
+    padding: 10px 15px;
+    background: rgba(0,0,0,0.6);
+    color: gold;
+    border: 2px solid gold;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 1000; /* 🔥 SUPERIOR */
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: gold;
+    color: black;
+    box-shadow: 0 0 15px gold;
+}
+
+.user-bar {
+    position: fixed;
+    top: 20px;
+    right: 20px; /* 🔥 AHORA A LA DERECHA */
+    
+    background: rgba(0,0,0,0.6);
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid gold;
+    
+    color: gold;
+    font-weight: bold;
+
+    backdrop-filter: blur(5px);
+    z-index: 999;
+}
+
+.about-text {
+    max-width: 700px;
+    margin: 40px auto;
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 15px;
+    line-height: 1.6;
+    font-size: 18px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,215,0,0.3);
+}
+
+.about-text strong {
+    color: gold;
+}
+
+#cart li {
+    margin: 5px 0;
+}
+
+#cart button {
+    margin-left: 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#cart button:hover {
+    background: darkred;
+}
+
+#ticket p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#ticket button {
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 3px 8px;
+}
+
+#ticket button:hover {
+    background: darkred;
+}
+
+.product button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+
+    background: linear-gradient(45deg, gold, #ffcc00);
+    color: black;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* HOVER PRO */
+.product button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px gold;
+}
+
+/* CLICK EFECTO */
+.product button:active {
+    transform: scale(0.95);
+}
+
+/* CONTENEDOR LOGIN PREMIUM */
+.card {
+    background: rgba(0, 0, 0, 0.75);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    margin: 0 auto;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* TÍTULO */
+.card h2 {
+    text-align: center;
+    width: 100%;
+}
+
+/* INPUTS PREMIUM */
+.card input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* PLACEHOLDER */
+.card input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+/* EFECTO FOCUS 🔥 */
+.card input:focus {
+    border: 1px solid gold;
+    box-shadow: 0 0 10px gold;
+    background: rgba(255,255,255,0.08);
+}
+
+/* BOTÓN PREMIUM */
+.card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, gold, orange);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* HOVER BOTÓN */
+.card button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+/* EFECTO GLASS INPUT ICON (OPCIONAL PRO) */
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    padding-left: 40px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: gold;
+    font-size: 14px;
+}
+
+body {
+    background-attachment: fixed;
+}
+
+header {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    
+}
+.card {
+    margin: 0; /* importante */
+}
+.hero-title {
+    letter-spacing: 3px;
+}
+
+body {
+    min-height: 100vh;
+}
+
+header {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+header {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+}
+.back-btn {
+    position: fixed;   /* 🔥 CLAVE */
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+
+    background: rgba(0,0,0,0.6);
+    border: 2px solid gold;
+    color: gold;
+
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: gold;
+    color: black;
+    box-shadow: 0 0 15px gold;
+}
+.ticket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255,255,255,0.05);
+    padding: 8px 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+}
+
+/* TEXTO */
+.ticket-item span {
+    font-size: 14px;
+}
+
+/* BOTÓN ELIMINAR */
+.remove-btn {
+    min-width: 35px;
+    height: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+    border: 2px solid #ff4d4d;
+    color: #ff4d4d;
+
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+/* HOVER PRO */
+.remove-btn:hover {
+    background: #ff4d4d;
+    color: white;
+    box-shadow: 0 0 10px #ff4d4d;
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0,0,0,0.8);
+    color: gold;
+    padding: 12px 20px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: 0.4s;
+    z-index: 9999;
+    border: 1px solid gold;
+}
+
+/* CONTADOR */
+#cartCount {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: gold;
+    color: black;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* ANIMACIÓN */
+.view {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* TRANSICIÓN APP */
+#app {
+    transition: opacity 0.5s ease;
+}
+
+/* =========================
+   🎥 VIDEO LOGIN
+========================= */
+
+/* VIDEO */
+#loginVideo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    min-width: 100%;
+    min-height: 100%;
+
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+
+    z-index: -1;
+}
+
+/* FORM ENCIMA */
+.card {
+    position: relative;
+    z-index: 1;
+}
+
+.logout-btn {
+    background: #ff4d4d;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #cc0000;
+}
+
+/* CONTENEDOR */
+.reserva-container {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(15px);
+
+    color: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+
+    animation: fadeIn 0.5s ease;
+}
+
+/* INPUTS */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* MESAS */
+.mesas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.mesa {
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mesa:hover {
+    background: #ff4d4d;
+}
+
+.mesa.activa {
+    background: #ff4d4d;
+    box-shadow: 0 0 10px #ff4d4d;
+}
+
+/* BOTON */
+.btn-reservar {
+    display: block;
+    width: 220px; /* 🔥 tamaño controlado */
+    margin: 20px auto; /* 🔥 centrado */
+
+    padding: 10px;
+
+    border-radius: 12px;
+    border: none;
+
+    background: linear-gradient(45deg, #ff4d4d, #ff9966);
+    color: white;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.7);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+}
+
+/* ANIMACION */
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+/* ICONO */
+.input-group i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: gold;
+    font-size: 16px;
+}
+
+/* INPUT CON ESPACIO PARA ICONO */
+.input-group input {
+    width: 100%;
+    padding: 12px 15px 12px 40px; /* 🔥 espacio para icono */
+
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: rgba(255,255,255,0.05);
+    color: white;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+/* FOCUS */
+.input-group input:focus {
+    border-color: gold;
+    box-shadow: 0 0 10px gold;
+}
+
+.error-msg {
+    color: #ff4d4d;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+}
+
+/* INPUT ERROR */
+.input-error {
+    border: 1px solid red !important;
+    box-shadow: 0 0 10px red;
+}
+
+/* INPUT OK */
+.input-success {
+    border: 1px solid lime !important;
+    box-shadow: 0 0 10px lime;
+}
+
+/* ================= PAGOS ================= */
+
+.payment-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* BOTONES */
+.pay-btn {
+    width: 260px;
+    padding: 18px;
+    font-size: 16px;
+
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* 💳 PAGAR AHORA (BBVA PRO) */
+.pagarahora {
+    background: linear-gradient(135deg, #004481, #0070ba);
+    color: white;
+}
+
+.pagarahora:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #0070ba;
+}
+
+/* 📱 MERCADO PAGO */
+.mercado {
+    background: linear-gradient(135deg, #00c3ff, #0072ff);
+    color: white;
+}
+
+.mercado:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00c3ff;
+}
+
+/* 💵 EFECTIVO */
+.efectivo {
+    background: linear-gradient(135deg, #00ff99, #00cc66);
+    color: black;
+}
+
+.efectivo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00ff99;
+}
+
+
+/* EFECTO */
+.pay-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px gold;
+}
+.carrito-box {
+    width: 100%;
+    max-width: 400px;
+
+    margin: 30px auto;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 200, 0, 0.5);
+
+    text-align: center;
+}
+.banco-overlay{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.banco-app{
+    background:#0f172a;
+    color:white;
+    width:320px;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 30px black;
+}
+
+.tarjeta{
+    background: linear-gradient(135deg,#1e40af,#3b82f6);
+    padding:15px;
+    border-radius:15px;
+    margin:15px 0;
+}
+
+.detalle{
+    margin:20px 0;
+}
+
+.btn-confirmar{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.loader{
+    margin-top:15px;
+}
+
+.resultado{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.tarjeta-form input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.tarjeta-form input:focus{
+    outline: none;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.tarjeta-form input{
+    letter-spacing: 2px;
+}
+
+/* OVERLAY */
+.ticket-overlay{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+/* TICKET */
+.ticket{
+    width: 320px;
+    background: #fff;
+    color: #000;
+    padding: 20px;
+    border-radius: 10px;
+
+    font-family: monospace;
+
+    box-shadow: 0 0 20px black;
+
+    position: relative;
+}
+
+/* EFECTO BORDES TIPO PAPEL */
+.ticket::before,
+.ticket::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:10px;
+    background: repeating-linear-gradient(
+        90deg,
+        #fff,
+        #fff 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    left:0;
+}
+
+.ticket::before{ top:-10px; }
+.ticket::after{ bottom:-10px; }
+
+/* TEXTOS */
+.ticket-title{
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.ticket-cliente{
+    text-align:center;
+    font-size:14px;
+}
+
+.ticket-items p{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin:5px 0;
+}
+
+.ticket-total{
+    text-align:center;
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* QR SIEMPRE MISMO TAMAÑO */
+#qrCanvas{
+    display:block;
+    margin:15px auto;
+    width:150px;
+    height:150px;
+}
+
+/* FOOTER */
+.ticket-footer{
+    text-align:center;
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* ================= MENU CON IMAGEN ================= */
+
+.menu-card {
+    width: 220px;
+    height: 160px;
+
+    border: none;
+    border-radius: 15px;
+
+    overflow: hidden;
+    position: relative;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    padding: 0;
+}
+
+/* IMAGEN */
+.menu-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TEXTO ENCIMA */
+.menu-card span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+
+    background: rgba(0,0,0,0.6);
+    padding: 8px 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* HOVER PRO */
+.menu-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+.eventos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+.evento-card {
+    background: rgba(0,0,0,0.7);
+    border: 1px solid gold;
+    border-radius: 15px;
+    padding: 20px;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+}
+
+.evento-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+.evento-card h3 {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+.evento-card p {
+    font-size: 16px;
+}
+
+.evento-card span {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.modal-bar{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    justify-content:center;
+    align-items:center;
+    backdrop-filter: blur(8px);
+}
+
+.bar-container {
+    background: #422525;
+    padding: 28px;
+    border-radius: 18px;
+
+    width: 360px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+@keyframes pop{
+    from{transform:scale(.85);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+/* TÍTULO */
+.bar-container h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+}
+
+/* TEXTO */
+.subtext{
+    font-size:13px;
+    color:#ccc;
+    margin-bottom:15px;
+}
+
+/* 🔥 CENTRADO DEL CÓDIGO DE BARRAS */
+#barcodeCanvas {
+    background: #fff;
+    padding: 14px;
+    border-radius: 10px;
+
+    box-shadow: inset 0 0 0 1px #eee;
+}
+
+/* TEXTO DEL CÓDIGO */
+.codigo-texto{
+    font-family: monospace;
+    margin-top:10px;
+    font-weight:bold;
+    color:#fff;
+    letter-spacing:1px;
+}
+
+/* TOTAL */
+.total-bar{
+    margin:15px 0;
+}
+
+.total-bar h3 {
+    color: #00b894;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* BOTÓN */
+.btn-cerrar{
+    background:#ff3b3b;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+#landingSection{
+    display: none; /* 🔥 inicia oculto */
+    z-index: 10;
+}
+
+.btn-volver {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    background: rgba(0,0,0,0.6);
+    border: 2px solid gold;
+    color: gold;
+
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+}
+
+.btn-volver:hover {
+    background: gold;
+    color: black;
+    box-shadow: 0 0 15px gold;
+}
+
+#loginSection {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden; /* 🔥 evita scroll raro */
+}
+
+.login-box {
+    width: 350px;
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+
+    margin: auto; /* 🔥 refuerzo */
+}
+
+.login-box {
+    margin: 0 auto;   /* 🔥 importante */
+}
+
+.mesa {
+    background: #1e1e1e;
+    color: white;
+    padding: 15px;
+    margin: 5px;
+    display: inline-block;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.mesa:hover {
+    transform: scale(1.1);
+}
+
+.mesa.seleccionada {
+    background: gold;
+    color: black;
+}
+
+.mesa.ocupada {
+    background: crimson;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.evento-pasado {
+    opacity: 0.4;
+    filter: grayscale(80%);
+    pointer-events: none;
+    position: relative;
+}
+
+.evento-pasado::after {
+    content: "FINALIZADO";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    background: crimson;
+    color: white;
+    font-size: 12px;
+
+    padding: 5px 10px;
+    border-radius: 8px;
+
+    font-weight: bold;
+}
